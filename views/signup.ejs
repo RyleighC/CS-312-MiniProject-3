@@ -1,0 +1,55 @@
+<%- include('partials/head', { pageTitle: 'Sign Up' }) %>
+
+<section class="card auth-card">
+  <h1>Create an Account</h1>
+  <p class="auth-subtitle">Join Inked and start sharing your stories.</p>
+
+  <% if (error) { %>
+    <div class="alert alert-error" role="alert"><%= error %></div>
+  <% } %>
+
+  <form action="/signup" method="POST" class="post-form">
+    <div class="form-group">
+      <label for="user_id">User ID</label>
+      <input
+        type="text"
+        id="user_id"
+        name="user_id"
+        placeholder="e.g. jane_doe"
+        value="<%= formData.user_id || '' %>"
+        required
+      >
+    </div>
+
+    <div class="form-group">
+      <label for="name">Full Name</label>
+      <input
+        type="text"
+        id="name"
+        name="name"
+        placeholder="Jane Doe"
+        value="<%= formData.name || '' %>"
+        required
+      >
+    </div>
+
+    <div class="form-group">
+      <label for="password">Password</label>
+      <input
+        type="password"
+        id="password"
+        name="password"
+        placeholder="Choose a password"
+        required
+      >
+    </div>
+
+    <button type="submit" class="btn btn-primary btn-full">Sign Up</button>
+  </form>
+
+  <p class="auth-switch">
+    Already have an account? <a href="/signin">Sign in</a>
+  </p>
+</section>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,18 @@
+{
+  "name": "inked",
+  "version": "1.0.0",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node app.js",
+    "db:init": "node scripts/init-db.js"
+  },
+  "description": "Inked — a blog app with PostgreSQL and user authentication",
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "ejs": "^6.0.1",
+    "express": "^5.2.1",
+    "express-session": "^1.19.0",
+    "pg": "^8.22.0"
+  }
+}

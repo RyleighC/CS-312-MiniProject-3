@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= typeof pageTitle !== 'undefined' ? pageTitle + ' — ' : '' %>Inked</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-brand">
+        <a href="/" class="logo">Inked</a>
+        <p class="tagline">Share your thoughts</p>
+      </div>
+      <nav class="header-nav">
+        <% if (user) { %>
+          <span class="nav-user">Hi, <%= user.name %></span>
+          <form action="/logout" method="POST" class="inline-form">
+            <button type="submit" class="btn btn-nav">Sign Out</button>
+          </form>
+        <% } else { %>
+          <a href="/signin" class="btn btn-nav">Sign In</a>
+          <a href="/signup" class="btn btn-nav btn-nav-primary">Sign Up</a>
+        <% } %>
+      </nav>
+    </div>
+  </header>
+  <main class="container">

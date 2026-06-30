@@ -1,0 +1,110 @@
+<%- include('partials/head', { pageTitle: 'Home' }) %>
+
+<section class="hero">
+  <h1>Welcome to Inked</h1>
+  <p>Create, read, edit, and delete blog posts — all in one place.</p>
+</section>
+
+<% if (user) { %>
+  <section class="card create-form-card">
+    <h2>Write a New Post</h2>
+
+    <% if (error) { %>
+      <div class="alert alert-error" role="alert"><%= error %></div>
+    <% } %>
+
+    <form action="/posts" method="POST" class="post-form">
+      <div class="form-group">
+        <label for="title">Post Title</label>
+        <input
+          type="text"
+          id="title"
+          name="title"
+          placeholder="My first blog post"
+          value="<%= typeof formData !== 'undefined' && formData.title ? formData.title : '' %>"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="content">Content</label>
+        <textarea
+          id="content"
+          name="content"
+          rows="6"
+          placeholder="Write your story here..."
+          required
+        ><%= typeof formData !== 'undefined' && formData.content ? formData.content : '' %></textarea>
+      </div>
+
+      <button type="submit" class="btn btn-primary">Publish Post</button>
+    </form>
+  </section>
+<% } else { %>
+  <section class="card auth-prompt">
+    <p><a href="/signin">Sign in</a> to create, edit, or delete your own posts.</p>
+  </section>
+<% } %>
+
+<section class="posts-section">
+  <div class="section-header">
+    <h2>All Posts</h2>
+    <span class="post-count"><%= posts.length %> <%= posts.length === 1 ? 'post' : 'posts' %></span>
+  </div>
+
+  <% if (error && !user) { %>
+    <div class="alert alert-error" role="alert"><%= error %></div>
+  <% } %>
+
+  <% if (posts.length === 0) { %>
+    <div class="empty-state card">
+      <p>No posts yet. Be the first to share something!</p>
+    </div>
+  <% } else { %>
+    <div class="post-list">
+      <% posts.forEach(function(post) { %>
+        <article class="card post-card">
+          <header class="post-header">
+            <h3 class="post-title"><%= post.title %></h3>
+            <div class="post-meta">
+              <span class="meta-author">By <%= post.author %></span>
+              <span class="meta-date">
+                <%= new Date(post.createdAt).toLocaleString('en-US', {
+                  dateStyle: 'medium',
+                  timeStyle: 'short'
+                }) %>
+              </span>
+              <% if (post.updatedAt) { %>
+                <span class="meta-edited">
+                  (edited <%= new Date(post.updatedAt).toLocaleString('en-US', {
+                    dateStyle: 'medium',
+                    timeStyle: 'short'
+                  }) %>)
+                </span>
+              <% } %>
+            </div>
+          </header>
+
+          <div class="post-content">
+            <p><%= post.content %></p>
+          </div>
+
+          <% if (user && user.userId === post.creatorUserId) { %>
+            <footer class="post-actions">
+              <a href="/posts/<%= post.id %>/edit" class="btn btn-secondary">Edit</a>
+              <form action="/posts/<%= post.id %>/delete" method="POST" class="inline-form">
+                <button
+                  type="submit"
+                  class="btn btn-danger"
+                  onclick="return confirm('Delete this post?')"
+                >Delete</button>
+              </form>
+            </footer>
+          <% } %>
+        </article>
+      <% }); %>
+    </div>
+  <% } %>
+</section>
+
+<%- include('partials/footer') %>
